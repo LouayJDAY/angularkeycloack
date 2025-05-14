@@ -1,0 +1,41 @@
+<div class="container">
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+        <label>Groupes</label>
+        <select class="form-control form-control-lg" id="idGroupe" name="idGroupe" [(ngModel)]="idGroupe"
+            (change)="onChange()">
+            @for(groupe of groupes; track groupe.codeGroupe) {
+            <option [value]="groupe.codeGroupe">{{groupe.nomGroupe}}</option>
+            }
+        </select>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <tr>
+                    <th>Code</th>
+                    <th>Nom</th>
+                    <th>Espèce</th>
+                    <th>Poids</th>
+                    <th>Date de Naissance</th>
+                    <th>Groupe</th>
+                </tr>
+                @for (animal of animaux; track animal.codeAnimal) {
+                <tbody>
+                    <tr>
+                        <td>{{animal.codeAnimal}}</td>
+                        <td>{{animal.nomAnimal}}</td>
+                        <td>{{animal.especeAnimal}}</td>
+                        <td>{{animal.poidsAnimal}}</td>
+                        <td>{{animal.dateNaissance | date:'dd/MM/yyyy'}}</td>
+                        <td>{{animal.groupe?.nomGroupe || animal.nomGroupe || 'Aucun groupe'}}</td>
+                    </tr>
+                </tbody>
+                }
+            </table>
+            <div *ngIf="animaux.length === 0">
+                <h5 class="text-center text-muted">Aucun animal trouvé pour ce groupe.</h5>
+            </div>
+        </div>
+    </div>
+</div>

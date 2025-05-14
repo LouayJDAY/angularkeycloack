@@ -1,0 +1,37 @@
+<div class="container">
+    <div>
+        <h2>Modifier un Animal :</h2>
+    </div>
+    <form>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Code Animal</label>
+            <input readonly type="text" [(ngModel)]="currentAnimal.codeAnimal" name="codeAnimal" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Nom Animal</label>
+            <input type="text" [(ngModel)]="currentAnimal.nomAnimal" name="nomAnimal" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Espèce Animal</label>
+            <input type="text" [(ngModel)]="currentAnimal.especeAnimal" name="especeAnimal" class="form-control">
+        </div>
+        <div class="col-sm-2 col-md-2 col-lg-2">
+            <label>Poids Animal</label>
+            <input type="number" [(ngModel)]="currentAnimal.poidsAnimal" name="poidsAnimal" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Date de Naissance</label>
+            <input type="date" [ngModel]="currentAnimal.dateNaissance | date: 'yyyy-MM-dd'"
+                (ngModelChange)="currentAnimal.dateNaissance = $event" name="dateNaissance" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Groupe</label>
+            <select class="form-control form-control-lg" id="idGroupe" name="idGroupe" [(ngModel)]="updatedGroupeId">
+                <option *ngFor="let g of groupes" [value]="g.codeGroupe">{{g.nomGroupe}}</option>
+            </select>
+        </div>
+        <div class="mt-2">
+            <button type="submit" (click)="updateAnimal()" class="btn btn-success">Modifier</button>
+        </div>
+    </form>
+</div>

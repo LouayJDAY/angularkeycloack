@@ -1,0 +1,38 @@
+<div class="container">
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Nom</th>
+                        <th>Espèce</th>
+                        <th>Poids</th>
+                        <th>Date de Naissance</th>
+                        <th>Groupe</th>
+                        <th>Modifier</th>
+                        <th>Supprimer</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let animal of animaux">
+                        <td>{{animal.codeAnimal}}</td>
+                        <td>{{animal.nomAnimal}}</td>
+                        <td>{{animal.especeAnimal}}</td>
+                        <td>{{animal.poidsAnimal}}</td>
+                        <td>{{animal.dateNaissance | date:'dd/MM/yyyy'}}</td>
+                        <td>
+                            {{ animal.groupe?.nomGroupe || animal.nomGroupe || 'Aucun groupe' }}
+                        </td>
+                        <td><a class="btn btn-success" [routerLink]="['/update-animal', animal.codeAnimal]">Modifier</a>
+                        </td>
+                        <td><a class="btn btn-danger" (click)="supprimerAnimal(animal)">Supprimer</a></td>
+                    </tr>
+                </tbody>
+            </table>
+            <div *ngIf="animaux.length === 0">
+                <h1>Aucun animal trouvé !</h1>
+            </div>
+        </div>
+    </div>
+</div>

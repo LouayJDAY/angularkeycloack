@@ -1,0 +1,43 @@
+<div class="container">
+    <!-- Méthode de recherche via keyup -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h4>Recherche par nom</h4>
+        </div>
+        <div class="card-body">
+            <div class="form-group mx-sm-3 mb-2 mt-2">
+                <label>Nom Animal (recherche instantanée)</label>
+                <input class="form-control" #searchTerm (keyup)="onKeyUp($any(searchTerm).value)"
+                    placeholder="Entrez le nom de l'animal...">
+            </div>
+        </div>
+    </div>
+
+    <!-- Tableau des résultats -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <tr>
+                    <th>Code</th>
+                    <th>Nom</th>
+                    <th>Espèce</th>
+                    <th>Poids</th>
+                    <th>Date de Naissance</th>
+                    <th>Groupe</th>
+                </tr>
+                @for (animal of animaux; track animal.codeAnimal) {
+                <tbody>
+                    <tr>
+                        <td>{{animal.codeAnimal}}</td>
+                        <td>{{animal.nomAnimal}}</td>
+                        <td>{{animal.especeAnimal}}</td>
+                        <td>{{animal.poidsAnimal}}</td>
+                        <td>{{animal.dateNaissance | date:'dd/MM/yyyy'}}</td>
+                        <td>{{animal.groupe?.nomGroupe || animal.nomGroupe || 'Aucun groupe'}}</td>
+                    </tr>
+                </tbody>
+                }
+            </table>
+        </div>
+    </div>
+</div>
